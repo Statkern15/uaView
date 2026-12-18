@@ -1,0 +1,31 @@
+/* ASCII mode overrides, loaded after style.tcss when --ascii / UAVIEW_ASCII=1 is set. */
+
+/* Panels: plain +-| borders instead of half-block "tall" borders */
+#address_space,
+#data_view,
+#attributes_view,
+#log_view,
+SettingsScreen > Container {
+    border: ascii $primary-background-darken-3;
+}
+
+/* Buttons: Textual draws them with block/half-block borders; use solid background only */
+Button {
+    border: none !important;
+}
+
+/* Connection dropdown */
+SelectCurrent {
+    border: ascii $border-blurred !important;
+}
+Select:focus > SelectCurrent {
+    border: ascii $border !important;
+}
+SelectOverlay {
+    border: ascii $border !important;
+}
+
+/* Footer key separators use thin vertical bar glyphs */
+FooterKey {
+    border-left: none !important;
+}
